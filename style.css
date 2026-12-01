@@ -1,0 +1,444 @@
+[hidden] {
+  display: none !important;
+}
+
+.pantalla-oculta {
+  display: none !important;
+}
+
+:root {
+  --fondo: #fff6f9;
+  --superficie: #ffffff;
+  --borde: #f3d5e2;
+  --texto: #4a353f;
+  --texto-suave: #7a5c6a;
+  --acento: #d45d87;
+  --acento-hover: #be4872;
+  --suave-rosa: #fde8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+  padding: 24px 14px 48px;
+}
+
+.contenedor {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.encabezado {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.82rem;
+  background-color: var(--suave-rosa);
+  color: var(--acento);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: var(--texto);
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  font-size: 0.98rem;
+}
+
+section {
+  background-color: var(--superficie);
+  border: 1.5px solid var(--borde);
+  border-radius: 18px;
+  padding: 20px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(122, 92, 106, 0.06);
+}
+
+.centro {
+  text-align: center;
+}
+
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  background-color: var(--acento);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--acento-hover);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.btn-pequeno {
+  padding: 6px 13px;
+  font-size: 0.84rem;
+}
+
+.respuesta-capsula {
+  margin-top: 12px;
+  background-color: var(--fondo);
+  border: 1px dashed var(--borde);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+
+.cupon-canjeado {
+  background-color: var(--suave-rosa);
+  border-style: solid;
+}
+
+/* --- BLOQUES HORIZONTALES --- */
+.fila-horizontal {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.fila-horizontal > section {
+  margin-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .fila-horizontal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .fila-horizontal > section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+/* --- ÁRBOL DE CORAZONES + MÁQUINA DE ESCRIBIR --- */
+.tarjeta-arbol {
+  margin-top: 14px;
+  background-color: #f7ece4;
+  border: 1.5px solid #e6cbb8;
+  border-radius: 18px;
+  padding: 18px 14px;
+  box-shadow: 0 8px 20px rgba(92, 64, 51, 0.1);
+}
+
+.arbol-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.arbol-texto-lado {
+  flex: 1 1 180px;
+  min-width: 165px;
+}
+
+.texto-maquina {
+  text-align: left;
+  color: #5c4033;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  min-height: 110px;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.cursor-escribiendo::after {
+  content: "|";
+  display: inline-block;
+  margin-left: 2px;
+  color: #d4628a;
+  animation: parpadeoCursor 0.7s infinite;
+}
+
+@keyframes parpadeoCursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.arbol-canvas-lado {
+  flex: 1 1 210px;
+  display: flex;
+  justify-content: center;
+}
+
+#canvas-arbol {
+  width: min(260px, 72vw);
+  height: min(260px, 72vw);
+  display: block;
+}
+
+.pie-arbol {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.5px solid #5c4033;
+  text-align: center;
+}
+
+.nota-pie-arbol {
+  color: #6e473b;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+/* --- PLANO CÓSMICO DE IDIOMAS --- */
+.plano-universo {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background-color: #1c162b;
+  color: #fff6fa;
+}
+
+.resumen-idioma {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.nombre-idioma {
+  display: block;
+  font-size: 0.85rem;
+  color: #f9b5d1;
+}
+
+.frase-idioma {
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.astrolabio {
+  position: relative;
+  width: min(290px, 76vw);
+  height: min(290px, 76vw);
+  margin: 10px auto 14px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 198, 224, 0.4);
+  touch-action: none;
+  user-select: none;
+}
+
+.rueda-idiomas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.12s ease-out;
+}
+
+.nodo-idioma {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nodo-idioma.activo {
+  background-color: var(--acento);
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+.centro-astrolabio {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(212, 93, 135, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* --- GALERÍA Y ZOOM --- */
+.galeria[hidden] {
+  display: none;
+}
+
+.galeria {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.foto-recuerdo {
+  width: 100%;
+  max-width: 280px;
+  border-radius: 14px;
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+.foto-recuerdo.zoom {
+  transform: scale(1.15);
+  cursor: zoom-out;
+  z-index: 2;
+}
+
+/* --- PÁGINA INDEPENDIENTE DE CARTA --- */
+.hoja-carta {
+  background-color: var(--superficie);
+  border: 1.5px solid var(--borde);
+  border-radius: 16px;
+  padding: 20px 18px;
+  margin: 14px 0 18px;
+}
+
+.hoja-carta p {
+  text-align: left;
+  color: var(--texto);
+  margin-bottom: 12px;
+}
+
+.hoja-carta p:last-child {
+  margin-bottom: 0;
+}
+
+.firma-carta {
+  text-align: right !important;
+  font-weight: 600;
+  color: var(--acento) !important;
+}
+
+/* --- PORTADA CON CORAZÓN Y ENCUENTRO --- */
+.portada-regalo {
+  max-width: 520px;
+  margin: 24px auto;
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.corazon-interactivo {
+  position: relative;
+  width: 120px;
+  height: 110px;
+  margin: 18px auto 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: block;
+  filter: drop-shadow(0 0 1.5px var(--acento));
+  transition: transform 0.15s ease;
+}
+
+.corazon-interactivo:active {
+  transform: scale(0.95);
+}
+
+.corazon-borde,
+.corazon-relleno {
+  position: absolute;
+  inset: 0;
+  clip-path: path("M60 102 C60 102 8 66 8 32 C8 14 22 4 37 4 C48 4 56 10 60 18 C64 10 72 4 83 4 C98 4 112 14 112 32 C112 66 60 102 60 102 Z");
+}
+
+.corazon-borde {
+  background-color: var(--suave-rosa);
+}
+
+.corazon-relleno {
+  background-color: var(--acento);
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 0.28s ease;
+}
+
+.progreso-corazon {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  margin-bottom: 14px;
+}
+
+.escena-parejas {
+  position: relative;
+  height: 54px;
+  max-width: 340px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+}
+
+.personaje {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--suave-rosa);
+  border: 2px solid var(--acento);
+  transition: transform 0.35s ease;
+}
+
+.imagen-revelacion {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 14px;
+  margin: 10px auto;
+  display: block;
+}
+
+.mensaje-revelacion {
+  color: var(--texto);
+  margin-bottom: 16px;
+  font-size: 0.98rem;
+}
+

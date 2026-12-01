@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz cumpleaños ✨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- PANTALLA 1: SOLO ESTO SE VE AL ABRIR -->
+  <section id="portada-regalo" class="portada-regalo">
+    <p class="etiqueta">Antes de empezar</p>
+    <h1>Presiona el corazón</h1>
+    <p class="subtitulo">Cada toque acerca el momento.</p>
+
+    <button type="button" id="btn-corazon-portada" class="corazon-interactivo" aria-label="Presiona el corazón">
+      <span class="corazon-borde"></span>
+      <span id="relleno-corazon" class="corazon-relleno"></span>
+    </button>
+
+    <p id="progreso-corazon" class="progreso-corazon">0 / 5</p>
+
+    <div id="escena-parejas" class="escena-parejas">
+      <span id="personaje-izq" class="personaje"></span>
+      <span id="personaje-der" class="personaje"></span>
+    </div>
+
+    <div id="revelacion-portada" class="revelacion-portada pantalla-oculta">
+        <div class="fila-horizontal">
+      <img src="img/f0cd8b9a82f3e355cac02d9d1a59464c.jpg" alt="Detalle especial" class="imagen-revelacion">
+      <img src="img/093d72a052a51dd6101c1d3ae5722832.jpg" alt="" class="imagen-revelacion">
+      </div>
+      <p id="mensaje-revelacion" class="mensaje-revelacion">
+        Feliz cumpleaños. Este pequeño espacio es para ti.
+      </p>
+      <button type="button" id="btn-abrir-regalo" class="btn">Abrir tu regalo</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: OCULTA AL INICIO, VISIBLE SOLO AL DARLE A "ABRIR TU REGALO" -->
+  <main id="contenido-principal" class="contenedor pantalla-oculta">
+    <!-- ENCABEZADO DISCRETO -->
+    <header class="encabezado">
+      <p class="etiqueta">Un detalle hecho con calma</p>
+      <h1>Feliz cumpleaños 🌸</h1>
+      <p class="subtitulo">Un pequeño rincón con cosas bonitas para celebrar tu día.</p>
+    </header>
+
+    <!-- ÁRBOL DE CORAZONES + MÁQUINA DE ESCRIBIR -->
+    <section id="seccion-arbol">
+      <h2>Un detalle especial 🌸</h2>
+      <div class="centro">
+        <button type="button" class="btn" id="btn-iniciar-arbol">Ver animación</button>
+      </div>
+
+      <div id="tarjeta-arbol" class="tarjeta-arbol" hidden>
+        <div class="arbol-layout">
+          <div class="arbol-texto-lado">
+            <p id="texto-maquina" class="texto-maquina"></p>
+          </div>
+          <div class="arbol-canvas-lado">
+            <canvas id="canvas-arbol" width="320" height="320" aria-label="Árbol en forma de corazón"></canvas>
+          </div>
+        </div>
+
+        <div class="pie-arbol">
+          <p id="nota-pie-arbol" class="nota-pie-arbol">Que este nuevo año te traiga días bonitos y mucha calma ✨</p>
+          <button type="button" class="btn btn-pequeno" id="btn-repetir-arbol">Repetir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE HORIZONTAL: ÁBRELO CUANDO + CUPÓN -->
+    <div class="fila-horizontal">
+      <section>
+        <h2>Ábrelo cuando... 💌</h2>
+        <div class="grupo-botones">
+          <button type="button" class="btn btn-nota" data-nota="Respira un momento. Vas paso a paso y haces mucho mejor de lo que crees.">
+            Tengas un día pesado
+          </button>
+          <button type="button" class="btn btn-nota" data-nota="Ojalá este mensaje te saque una sonrisa hoy. Tu forma de ser ilumina mucho.">
+            Quieras sonreír
+          </button>
+          <button type="button" class="btn btn-nota" data-nota="Me alegra muchísimo poder coincidir contigo y celebrar un año más de tu vida.">
+            Necesites un detalle
+          </button>
+        </div>
+        <div class="respuesta-capsula">
+          <p id="texto-nota">Elige una opción arriba para leer tu nota.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Detalle pendiente 🎟️</h2>
+        <div id="caja-cupon" class="respuesta-capsula">
+          <strong>Vale por un dulce o un helado</strong>
+          <p id="texto-cupon">Cuando podamos vernos con calma.</p>
+          <button type="button" class="btn" id="btn-cupon">Marcar como pendiente</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PLANO CÓSMICO GIRATORIO DE IDIOMAS -->
+    <section>
+      <h2>Universo de palabras 🌙</h2>
+      <p class="centro">Gira la rueda o toca una frase para explorar distintas formas de decirlo.</p>
+      <div class="centro">
+        <button type="button" class="btn" id="btn-abrir-universo">Abrir rueda</button>
+      </div>
+
+      <div id="plano-universo" class="plano-universo" hidden>
+        <div class="resumen-idioma">
+          <span id="idioma-seleccionado-nombre" class="nombre-idioma">Español</span>
+          <strong id="idioma-seleccionado-frase" class="frase-idioma">Te amo</strong>
+        </div>
+
+        <div id="astrolabio" class="astrolabio">
+          <div id="rueda-idiomas" class="rueda-idiomas"></div>
+          <div class="centro-astrolabio">✨</div>
+        </div>
+
+        <div class="centro">
+          <button type="button" class="btn btn-pequeno" id="btn-cerrar-universo">Ocultar rueda</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA CON ZOOM -->
+    <section>
+      <h2>Recuerdos 📸</h2>
+      <div class="centro">
+        <button type="button" class="btn" id="btn-toggle-fotos">Ver fotos</button>
+      </div>
+
+      <div id="panel-fotos" class="galeria" hidden>
+        <img src="img/cita.jpeg" alt="Recuerdo especial" class="foto-recuerdo">
+        <img src="img/recuerdo.jpeg" alt="" class="foto-recuerdo">
+        <img src="img/foto divertida.jpeg" alt="" class="foto-recuerdo">
+      </div>
+    </section>
+
+    <!-- MÚSICA -->
+    <section class="centro">
+      <h2>Para escuchar 🎧</h2>
+      <p>Un par de canciones para acompañar el momento.</p>
+      <div class="grupo-botones">
+        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="btn">Abrir Spotify</a>
+        <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" class="btn">YouTube Music</a>
+      </div>
+    </section>
+
+    <!-- CARTA EN PÁGINA APARTE -->
+    <section class="centro">
+      <h2>Una pequeña carta 🌸</h2>
+      <p>Un espacio aparte solo para leerla con calma.</p>
+      <a href="carta.html" class="btn">Abrir carta</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
